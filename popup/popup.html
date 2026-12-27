@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>FullCapture</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="title-row">
+        <img src="../icons/icon48.png" alt="" class="logo" width="22" height="22">
+        <h1>FullCapture</h1>
+      </div>
+      <span class="pill">Streaming PNG</span>
+    </header>
+
+    <section id="pageInfoCard" class="card info-card">
+      <div class="info-row">
+        <span class="label">Output size</span>
+        <span id="estDimensions" class="value mono">Inspecting page…</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Estimated capture</span>
+        <span id="estDetails" class="value muted">—</span>
+      </div>
+    </section>
+
+    <section id="controlsSection" class="controls">
+      <div class="field">
+        <label class="field-label">Output mode</label>
+        <div class="segmented" role="radiogroup" aria-label="Output mode">
+          <button type="button" class="seg-btn active" data-output-mode="single" aria-pressed="true">
+            Single PNG
+          </button>
+          <button type="button" class="seg-btn" data-output-mode="split" aria-pressed="false">
+            Split parts
+          </button>
+        </div>
+      </div>
+
+      <div id="splitHeightField" class="field hidden">
+        <label class="field-label" for="maxPartHeight">Max height per part</label>
+        <select id="maxPartHeight" class="select">
+          <option value="8000">8,000 px</option>
+          <option value="16000" selected>16,000 px (recommended)</option>
+          <option value="24000">24,000 px</option>
+          <option value="32000">32,000 px</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Resolution</label>
+        <div class="segmented" role="radiogroup" aria-label="Resolution">
+          <button type="button" class="seg-btn active" data-resolution="1x" aria-pressed="true">
+            1x (CSS px)
+          </button>
+          <button type="button" class="seg-btn" data-resolution="native" aria-pressed="false">
+            <span id="nativeResLabel">Native HiDPI</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="action-group">
+        <button id="selectBtn" type="button" class="btn btn-primary">
+          Select Article / Region
+        </button>
+        <button id="captureBtn" type="button" class="btn btn-secondary">
+          Capture Full Page
+        </button>
+      </div>
+      <p class="action-hint">
+        Pick an article on the page, expand to parent, or trim top/bottom edges to exclude sidebars &amp; comments.
+      </p>
+    </section>
+
+    <section id="progressSection" class="card progress-card hidden">
+      <div class="progress-header">
+        <span id="progressTitle" class="progress-title">Capturing…</span>
+        <span id="progressPercent" class="mono">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="progressTiles" class="muted">Tile 0 / 0</span>
+        <span id="progressEta" class="muted">Estimating…</span>
+      </div>
+      <p class="hint">
+        Keep this tab active. You can close this popup — capture continues in the background.
+      </p>
+      <button id="cancelBtn" type="button" class="btn btn-danger">
+        Cancel Capture
+      </button>
+    </section>
+
+    <section id="statusBanner" class="banner hidden" role="status"></section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "full-capture-chrome",
+  "version": "1.0.0",
+  "description": "Chrome/Chromium MV3 extension for full-page screenshots of very large static websites.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
